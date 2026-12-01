@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade XI Chemistry Mid-Term Board</title>
+<style>
+:root{--bg:#f4f6fb;--fg:#1b2333;--card:#fff;--muted:#5d6678;--line:#dde2ee;--hero1:#1b2a41;--hero2:#3b2a6b;
+--s1:#1f5fa8;--s2:#1e7b4f;--s3:#d46a00;--s4:#7b3fa0;
+--t1:#e3eef9;--t2:#e2f3ea;--t3:#fdeedc;--t4:#f0e7f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--fg:#e8ecf5;--card:#171e2e;--muted:#9aa5bb;--line:#29324a;--s1:#5b9be0;--s2:#4cc08a;--s3:#f09a3e;--s4:#b98ae0;--t1:#17283f;--t2:#14301f;--t3:#38250f;--t4:#2a1b3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--fg:#e8ecf5;--card:#171e2e;--muted:#9aa5bb;--line:#29324a;--s1:#5b9be0;--s2:#4cc08a;--s3:#f09a3e;--s4:#b98ae0;--t1:#17283f;--t2:#14301f;--t3:#38250f;--t4:#2a1b3a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:22px 18px 26px;text-align:center}
+.by{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 18px;font-weight:700;letter-spacing:.3px;font-size:15px}
+.hero h1{margin:14px 0 4px;font-size:clamp(22px,5.5vw,34px)}
+.hero p{margin:0;opacity:.85;font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:-22px;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.prog b{font-size:14px}.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--s1),var(--s4));transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tools input{flex:1 1 200px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab,.reset{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.tab.on{color:#fff;border-color:transparent;font-weight:700}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+.ch>button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.ch>button:focus-visible{outline:3px solid var(--s1);outline-offset:-3px}
+.lt{min-width:38px;height:38px;border-radius:10px;color:#fff;display:grid;place-items:center;font-weight:800}
+.ct{flex:1}.ct b{display:block;font-size:17px}.ct small{color:var(--muted)}
+.cnt{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px}
+.arr{transition:transform .2s;color:var(--muted)}.ch.open .arr{transform:rotate(90deg)}
+.body{display:none;padding:0 10px 12px}.ch.open .body{display:block}
+.pt{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;margin-top:6px;cursor:pointer}
+.pt input{width:20px;height:20px;margin-top:3px;flex:none;cursor:pointer}
+.n{font-weight:800;min-width:42px}
+.pt.done .tx{opacity:.55;text-decoration:line-through}
+.tx ul{margin:4px 0 0;padding-left:20px}.tx em{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.pr{display:inline-block;background:#d32f2f;color:#fff;border-radius:6px;padding:0 7px;font-size:12px;font-weight:800;margin-right:6px}
+.hide{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px 14px 28px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="by">Designed by Aasia Khawar</div>
+  <h1>Grade XI Chemistry · Mid-Term Paper 1</h1>
+  <p>Study only these topics. Tap a chapter to open it, tick each point when you are ready.</p>
+</div>
+<div class="wrap">
+  <div class="prog"><b id="pt">Your progress: 0 of 0 points</b><div class="bar"><i id="pb"></i></div></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search a topic, e.g. catalyst, flame, alkene…" aria-label="Search topics">
+    <button class="reset" id="rs">Reset ticks</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+</div>
+<footer>Designed by Aasia Khawar · Your ticks are saved on this device only.</footer>
+<script>
+var S={1:["Principles of chemistry","s1","t1"],2:["Inorganic chemistry","s2","t2"],3:["Physical chemistry","s3","t3"],4:["Organic chemistry","s4","t4"]};
+var D=[
+[1,"c","Atomic structure",[["1.14","know what is meant by the terms atom and molecule"],["1.15","know the structure of an atom in terms of the positions, relative masses and relative charges of sub-atomic particles"],["1.16","know what is meant by the terms atomic number, mass number, isotopes and relative atomic mass (<i>A</i><sub>r</sub>)"],["1.17","be able to calculate the relative atomic mass of an element (<i>A</i><sub>r</sub>) from isotopic abundances"]]],
+[1,"f","Ionic bonding",[["1.37","understand how ions are formed by electron loss or gain"],["1.38","know the charges of these ions:<ul><li>metals in Groups 1, 2 and 3</li><li>non-metals in Groups 5, 6 and 7</li><li>Ag<sup>+</sup>, Cu<sup>2+</sup>, Fe<sup>2+</sup>, Fe<sup>3+</sup>, Pb<sup>2+</sup>, Zn<sup>2+</sup></li><li>hydrogen (H<sup>+</sup>), hydroxide (OH<sup>−</sup>), ammonium (NH<sub>4</sub><sup>+</sup>), carbonate (CO<sub>3</sub><sup>2−</sup>), nitrate (NO<sub>3</sub><sup>−</sup>), sulfate (SO<sub>4</sub><sup>2−</sup>).</li></ul>"],["1.39","write formulae for compounds formed between the ions listed above"],["1.40","draw dot-and-cross diagrams to show the formation of ionic compounds by electron transfer, limited to combinations of elements from Groups 1, 2, 3 and 5, 6, 7",0,"only outer electrons need be shown"],["1.41","understand ionic bonding in terms of electrostatic attractions"],["1.42","understand why compounds with giant ionic lattices have high melting and boiling points"],["1.43","know that ionic compounds do not conduct electricity when solid, but do conduct electricity when molten and in aqueous solution"]]],
+[1,"g","Covalent bonding",[["1.44","know that a covalent bond is formed between atoms by the sharing of a pair of electrons"],["1.45","understand covalent bonds in terms of electrostatic attractions"],["1.46","understand how to use dot-and-cross diagrams to represent covalent bonds in:<ul><li>diatomic molecules, including hydrogen, oxygen, nitrogen, halogens and hydrogen halides</li><li>inorganic molecules including water, ammonia and carbon dioxide</li><li>organic molecules containing up to two carbon atoms, including methane, ethane, ethene and those containing halogen atoms.</li></ul>"]]],
+[2,"h","Chemical tests",[["2.44","describe tests for these gases:<ul><li>hydrogen</li><li>oxygen</li><li>carbon dioxide</li><li>ammonia</li><li>chlorine.</li></ul>"],["2.45","describe how to carry out a flame test"],["2.46","know the colours formed in flame tests for these cations:<ul><li>Li<sup>+</sup> is red</li><li>Na<sup>+</sup> is yellow</li><li>K<sup>+</sup> is lilac</li><li>Ca<sup>2+</sup> is orange-red</li><li>Cu<sup>2+</sup> is blue-green.</li></ul>"],["2.47","describe tests for these cations:<ul><li>NH<sub>4</sub><sup>+</sup> using sodium hydroxide solution and identifying the gas evolved</li><li>Cu<sup>2+</sup>, Fe<sup>2+</sup> and Fe<sup>3+</sup> using sodium hydroxide solution.</li></ul>"],["2.48","describe tests for these anions:<ul><li>Cl<sup>−</sup>, Br<sup>−</sup> and I<sup>−</sup> using acidified silver nitrate solution</li><li>SO<sub>4</sub><sup>2−</sup> using acidified barium chloride solution</li><li>CO<sub>3</sub><sup>2−</sup> using hydrochloric acid and identifying the gas evolved.</li></ul>"],["2.49","describe a test for the presence of water using anhydrous copper(II) sulfate"],["2.50","describe a physical test to show whether a sample of water is pure"]]],
+[3,"a","Energetics",[["3.1","know that chemical reactions in which heat energy is given out are described as exothermic, and those in which heat energy is taken in are described as endothermic"],["3.2","describe simple calorimetry experiments for reactions such as combustion, displacement, dissolving and neutralisation"],["3.3","calculate the heat energy change from a measured temperature change using the expression <i>Q</i> = <i>mc</i>Δ<i>T</i>"],["3.4","calculate the molar enthalpy change (Δ<i>H</i>) from the heat energy change, <i>Q</i>"],["3.8","investigate temperature changes accompanying some of the following types of change:<ul><li>salts dissolving in water</li><li>neutralisation reactions</li><li>displacement reactions</li><li>combustion reactions.</li></ul>",1]]],
+[3,"b","Rates of reaction",[["3.9","describe experiments to investigate the effects of changes in surface area of a solid, concentration of a solution, temperature and the use of a catalyst on the rate of a reaction"],["3.10","describe the effects of changes in surface area of a solid, concentration of a solution, pressure of a gas, temperature and the use of a catalyst on the rate of a reaction"],["3.11","explain the effects of changes in surface area of a solid, concentration of a solution, pressure of a gas and temperature on the rate of a reaction in terms of particle collision theory"],["3.12","know that a catalyst is a substance that increases the rate of a reaction, but is chemically unchanged at the end of the reaction"],["3.13","know that a catalyst works by providing an alternative pathway with lower activation energy"],["3.15","investigate the effect of changing the surface area of marble chips and of changing the concentration of hydrochloric acid on the rate of reaction between marble chips and dilute hydrochloric acid",1],["3.16","investigate the effect of different solids on the catalytic decomposition of hydrogen peroxide solution",1]]],
+[3,"c","Reversible reactions and equilibria",[["3.17","know that some reactions are reversible and this is indicated by the symbol ⇌ in equations"],["3.18","describe reversible reactions such as the dehydration of hydrated copper(II) sulfate and the effect of heat on ammonium chloride"]]],
+[4,"a","Introduction",[["4.1","know that a hydrocarbon is a compound of hydrogen and carbon only"],["4.2","understand how to represent organic molecules using empirical formulae, molecular formulae, general formulae, structural formulae and displayed formulae"],["4.3","know what is meant by the terms homologous series, functional group and isomerism"],["4.4","understand how to name compounds relevant to this specification using the rules of International Union of Pure and Applied Chemistry (IUPAC) nomenclature",0,"students will be expected to name compounds containing up to six carbon atoms"],["4.5","understand how to write the possible structural and displayed formulae of an organic molecule given its molecular formula"],["4.6","understand how to classify reactions of organic compounds as substitution, addition and combustion",0,"knowledge of reaction mechanisms is not required"]]],
+[4,"b","Crude oil",[["4.7","know that crude oil is a mixture of hydrocarbons"],["4.8","describe how the industrial process of fractional distillation separates crude oil into fractions"],["4.9","know the names and uses of the main fractions obtained from crude oil: refinery gases, gasoline, kerosene, diesel, fuel oil and bitumen"],["4.10","know the trend in colour, boiling point and viscosity of the main fractions"],["4.11","know that a fuel is a substance that, when burned, releases heat energy"],["4.12","know the possible products of complete and incomplete combustion of hydrocarbons with oxygen in the air"]]],
+[4,"c","Alkanes",[["4.19","know the general formula for alkanes"],["4.20","explain why alkanes are classified as saturated hydrocarbons"],["4.21","understand how to draw the structural and displayed formulae for alkanes with up to five carbon atoms in the molecule, and to name the unbranched-chain isomers"],["4.22","describe the reactions of alkanes with halogens in the presence of ultraviolet radiation, limited to mono-substitution",0,"knowledge of reaction mechanisms is not required"]]],
+[4,"d","Alkenes",[["4.23","know that alkenes contain the functional group &gt;C=C&lt;"],["4.24","know the general formula for alkenes"],["4.25","explain why alkenes are classified as unsaturated hydrocarbons"],["4.26","understand how to draw the structural and displayed formulae for alkenes with up to four carbon atoms in the molecule, and name the unbranched-chain isomers",0,"knowledge of cis/trans or E/Z notation is not required"],["4.27","describe the reactions of alkenes with bromine to produce dibromoalkanes"],["4.28","describe how bromine water can be used to distinguish between an alkane and an alkene"]]],
+[4,"h","Synthetic polymers",[["4.44","know that an addition polymer is formed by joining up many small molecules called monomers"],["4.45","understand how to draw the repeat unit of an addition polymer, including poly(ethene), poly(propene), poly(chloroethene) and (poly)tetrafluoroethene"],["4.46","understand how to deduce the structure of a monomer from the repeat unit of an addition polymer and vice versa"],["4.47","explain problems in the disposal of addition polymers, including:<ul><li>their inertness and inability to biodegrade</li><li>the production of toxic gases when they are burned.</li></ul>"]]]
+];
+var K="aasia-chem-g11-ticks",done={},cur=0;
+try{done=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){done={}}
+function save(){try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}}
+var list=document.getElementById("list"),total=0;
+D.forEach(function(c,ci){
+  var s=S[c[0]],box=document.createElement("div");box.className="ch";box.dataset.sec=c[0];
+  box.style.borderLeft="6px solid var(--"+s[1]+")";
+  var pts=c[3].map(function(p){total++;
+    return '<label class="pt" style="background:var(--'+s[2]+')" data-n="'+p[0]+'"><input type="checkbox" data-n="'+p[0]+'"><span class="n" style="color:var(--'+s[1]+')">'+p[0]+'</span><span class="tx">'+(p[2]?'<span class="pr">PRACTICAL</span>':'')+p[1]+(p[3]?'<em>'+p[3]+'</em>':'')+'</span></label>'}).join("");
+  box.innerHTML='<button aria-expanded="false"><span class="lt" style="background:var(--'+s[1]+')">('+c[1]+')</span><span class="ct"><b>'+c[2]+'</b><small>Section '+c[0]+' · '+s[0]+'</small></span><span class="cnt" style="background:var(--'+s[2]+');color:var(--'+s[1]+')"></span><span class="arr">▶</span></button><div class="body">'+pts+'</div>';
+  box.querySelector("button").onclick=function(){var o=box.classList.toggle("open");this.setAttribute("aria-expanded",o)};
+  list.appendChild(box);
+});
+var tabs=document.getElementById("tabs");
+[["All",0]].concat([1,2,3,4].map(function(i){return["Section "+i,i]})).forEach(function(t){
+  var b=document.createElement("button");b.className="tab";b.textContent=t[0];b.onclick=function(){cur=t[1];filter()};b.dataset.v=t[1];tabs.appendChild(b)});
+function filter(){
+  var q=document.getElementById("q").value.toLowerCase().trim();
+  document.querySelectorAll(".tab").forEach(function(b){var on=+b.dataset.v===cur;b.classList.toggle("on",on);b.style.background=on?(cur?"var(--s"+cur+")":"var(--hero1)"):""});
+  document.querySelectorAll(".ch").forEach(function(box){
+    var ok=!cur||+box.dataset.sec===cur,any=false;
+    box.querySelectorAll(".pt").forEach(function(p){var m=!q||(p.textContent+box.querySelector("b").textContent).toLowerCase().indexOf(q)>-1;p.classList.toggle("hide",!m);if(m)any=true});
+    box.classList.toggle("hide",!(ok&&any));
+    if(q&&any)box.classList.add("open");
+  });
+}
+function upd(){
+  var n=Object.keys(done).filter(function(k){return done[k]}).length;
+  document.getElementById("pt").textContent="Your progress: "+n+" of "+total+" points ("+Math.round(n/total*100)+"%)";
+  document.getElementById("pb").style.width=(n/total*100)+"%";
+  document.querySelectorAll(".ch").forEach(function(box){var a=box.querySelectorAll(".pt"),d=0;a.forEach(function(p){if(done[p.dataset.n])d++});box.querySelector(".cnt").textContent=d+"/"+a.length});
+}
+document.querySelectorAll(".pt input").forEach(function(i){
+  var n=i.dataset.n;i.checked=!!done[n];i.parentNode.classList.toggle("done",i.checked);
+  i.onchange=function(){done[n]=i.checked;i.parentNode.classList.toggle("done",i.checked);save();upd()};
+});
+document.getElementById("q").oninput=filter;
+document.getElementById("rs").onclick=function(){if(!confirm("Clear all your ticks?"))return;done={};save();document.querySelectorAll(".pt input").forEach(function(i){i.checked=false;i.parentNode.classList.remove("done")});upd()};
+filter();upd();
+</script>
+</body>
+</html>
